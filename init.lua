@@ -758,6 +758,16 @@ require('lazy').setup({
     'saghen/blink.cmp',
     event = 'VimEnter',
     version = '1.*',
+    keys = {
+      {
+        '<leader>tc',
+        function()
+          vim.g.blink_menu_auto_show = not vim.g.blink_menu_auto_show
+          vim.notify('Completion menu auto-show: ' .. (vim.g.blink_menu_auto_show and 'on' or 'off'))
+        end,
+        desc = '[T]oggle [C]ompletion menu auto-show',
+      },
+    },
     dependencies = {
       -- Snippet Engine
       {
@@ -823,6 +833,8 @@ require('lazy').setup({
       },
 
       completion = {
+        -- Menu only opens on <c-space> unless auto-show is toggled on with <leader>tc
+        menu = { auto_show = function() return vim.g.blink_menu_auto_show == true end },
         -- By default, you may press `<c-space>` to show the documentation.
         -- Optionally, set `auto_show = true` to show the documentation after a delay.
         documentation = { auto_show = true, auto_show_delay_ms = 500 },
