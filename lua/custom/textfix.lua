@@ -46,6 +46,18 @@ local function paragraph_region()
   return { first - 1, 0, last - 1, #vim.fn.getline(last) }
 end
 
+-- Put the cursor at the end of the replaced text: behind it in Insert mode, on its last character otherwise.
+local function cursor_to_end(buf, srow, scol, lines)
+  if vim.api.nvim_get_current_buf() ~= buf then return end
+  local row = srow + #lines - 1
+  local col = (#lines == 1 and scol or 0) + #lines[#lines]
+  if not vim.api.nvim_get_mode().mode:match '^i' and col > 0 then
+    -- col - 1 is the last byte; step back to the first byte of a multibyte character such as ä.
+    col = col - 1 + vim.str_utf_start(vim.api.nvim_buf_get_lines(buf, row, row + 1, true)[1], col)
+  end
+  vim.api.nvim_win_set_cursor(0, { row + 1, col })
+end
+
 function M.fix()
   local region, err
   if vim.fn.mode():match '^[vV\22]' then
@@ -79,7 +91,9 @@ function M.fix()
       local fixed = result.stdout:gsub('\r\n', '\n'):gsub('%s+$', '')
       if fixed == '' then return notify('leere Antwort.', vim.log.levels.WARN) end
       if fixed == text then return notify 'nichts zu korrigieren.' end
-      vim.api.nvim_buf_set_text(buf, region[1], region[2], region[3], region[4], vim.split(fixed, '\n', { plain = true }))
+      local lines = vim.split(fixed, '\n', { plain = true })
+      vim.api.nvim_buf_set_text(buf, region[1], region[2], region[3], region[4], lines)
+      cursor_to_end(buf, region[1], region[2], lines)
       notify 'Text korrigiert.'
     end)
   )
