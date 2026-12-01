@@ -5,4 +5,16 @@
 
 ---@module 'lazy'
 ---@type LazySpec
-return {}
+return {
+  { -- Render markdown in the buffer (headings, tables, code blocks, checkboxes)
+    'MeanderingProgrammer/render-markdown.nvim',
+    ft = { 'markdown' },
+    dependencies = { 'nvim-treesitter/nvim-treesitter' },
+    ---@module 'render-markdown'
+    ---@type render.md.UserConfig
+    opts = {},
+    keys = {
+      { '<leader>tm', '<cmd>RenderMarkdown toggle<cr>', ft = 'markdown', desc = '[T]oggle [M]arkdown render' },
+    },
+  },
+}
