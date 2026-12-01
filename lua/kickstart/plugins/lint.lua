@@ -15,6 +15,14 @@ return {
         sql = { 'sqlfluff' },
       }
 
+      -- Disabled markdownlint rules:
+      --   MD013 line length: rendered Markdown ignores single line breaks, and hard wrapping
+      --         makes diffs noisy. Long lines are soft-wrapped via 'linebreak'.
+      --   MD022 blank lines around headings
+      --   MD032 blank lines around lists
+      --   MD040 language tag on fenced code blocks
+      lint.linters.markdownlint.args = { '--disable', 'MD013', 'MD022', 'MD032', 'MD040', '--stdin' }
+
       -- To allow other plugins to add linters to require('lint').linters_by_ft,
       -- instead set linters_by_ft like this:
       -- lint.linters_by_ft = lint.linters_by_ft or {}
