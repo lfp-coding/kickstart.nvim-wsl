@@ -125,6 +125,9 @@ vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 -- Enable break indent
 vim.o.breakindent = true
 
+-- Wrap long lines at word boundaries instead of mid-word (display only, file is unchanged)
+vim.o.linebreak = true
+
 -- Enable undo/redo changes even after closing and reopening a file
 vim.o.undofile = true
 
@@ -180,6 +183,12 @@ vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 vscode.setup_keymaps()
 vscode.setup_options()
 if not vscode.is_vscode then
+  -- Move by display lines on wrapped text, but by real lines with a count (e.g. `5j`),
+  -- so jumps still match the relative line numbers.
+  -- NOTE: Has no effect in VS Code, which handles cursor movement itself.
+  vim.keymap.set({ 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true, desc = 'Down (display line)' })
+  vim.keymap.set({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true, desc = 'Up (display line)' })
+
   -- Visual mode: move selected lines
   vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv", { silent = true, desc = 'Move selection down' })
   vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv", { silent = true, desc = 'Move selection up' })
