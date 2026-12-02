@@ -1,7 +1,8 @@
 -- Fix spelling and grammar via the local llm-daemon (repo llm-daemon, client `ask fix`) and
 -- replace the text in place: the selection in Visual mode, otherwise the current paragraph.
--- The daemon's `fix` preset may use a cloud model, so text only leaves the machine on <M-f>.
--- Same key as the PSReadLine handler in the PowerShell profile.
+-- The daemon's `fix` preset may use a cloud model, so text only leaves the machine on <M-x>.
+-- Same key as the PSReadLine handler in the PowerShell profile and magic-wand's textfix
+-- terminalKey (sent into terminals on Super+K).
 local M = {}
 
 -- Runs the client module directly instead of ask.ps1, which saves the pwsh start (~0.6 s).
@@ -99,6 +100,6 @@ function M.fix()
   )
 end
 
-function M.setup() vim.keymap.set({ 'n', 'x', 'i' }, '<M-f>', M.fix, { desc = 'Text[F]ix: correct selection or paragraph (llm-daemon)' }) end
+function M.setup() vim.keymap.set({ 'n', 'x', 'i' }, '<M-x>', M.fix, { desc = 'Text[F]ix: correct selection or paragraph (llm-daemon)' }) end
 
 return M
