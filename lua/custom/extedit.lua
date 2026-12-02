@@ -67,6 +67,9 @@ function M.setup()
       bo.fixendofline = false
       if vim.fn.getfsize(args.file) <= 0 then bo.endofline = false end
       bo.modified = false
+      -- The .md extension is for highlighting; the text is rarely a Markdown document, so the
+      -- linter would complain about every buffer (MD041 first-line heading, MD047 final newline).
+      vim.diagnostic.enable(false, { bufnr = args.buf })
     end,
   })
 
