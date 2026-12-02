@@ -199,6 +199,9 @@ if not vscode.is_vscode then
 
   -- Alt+F: fix spelling and grammar of the selection or paragraph, see lua/custom/textfix.lua
   require('custom.textfix').setup()
+
+  -- magic-wand extedit: title, winbar and autosave in its own instance only, see lua/custom/extedit.lua
+  require('custom.extedit').setup()
 end
 -- Diagnostic Config & Keymaps
 -- See :help vim.diagnostic.Opts
