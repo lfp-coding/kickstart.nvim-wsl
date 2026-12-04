@@ -6,7 +6,9 @@
 local M = {}
 
 -- Runs the client module directly instead of ask.ps1, which saves the pwsh start (~0.6 s).
-local repo = vim.fs.joinpath(vim.env.USERPROFILE or vim.env.HOME or '', 'repos', 'llm-daemon')
+-- Repos live under REPOS_BASE_DIR (user environment variable), default ~/projects.
+local base = vim.env.REPOS_BASE_DIR or vim.fs.joinpath(vim.env.USERPROFILE or vim.env.HOME or '', 'projects')
+local repo = vim.fs.joinpath(base, 'llm-daemon')
 local python = vim.fs.joinpath(repo, '.venv', 'Scripts', 'python.exe')
 
 local function notify(msg, level) vim.notify('Textkorrektur: ' .. msg, level or vim.log.levels.INFO) end
