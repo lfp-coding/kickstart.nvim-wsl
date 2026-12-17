@@ -7,6 +7,10 @@ return {
     event = 'BufReadPre',
     opts = {},
     init = function()
+      -- Windows without a file (neo-tree, …) cannot be restored; with 'blank' a session saves them
+      -- and brings them back as empty file buffers of the same name, which then get swap files.
+      vim.opt.sessionoptions:remove 'blank'
+
       -- persistence saves only on VimLeavePre, which never runs when the terminal window is closed
       -- with nvim inside. Also save when nvim loses focus (switching to another pane or window)
       -- and after writing a file; rarer than BufEnter, so no stutter and fewer transient states.
