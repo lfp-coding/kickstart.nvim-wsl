@@ -21,6 +21,13 @@ return {
   ---@type neotree.Config
   opts = {
     filesystem = {
+      filtered_items = {
+        -- Show dotfiles and ignored files; toggle the remaining hidden items with `H`
+        hide_dotfiles = false,
+        hide_gitignored = false,
+        hide_ignored = false,
+        hide_by_name = { '.git', '.DS_Store', 'thumbs.db' },
+      },
       window = {
         mappings = {
           ['\\'] = 'close_window',

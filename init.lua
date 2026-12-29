@@ -427,6 +427,13 @@ require('lazy').setup({
 
       -- [[ Configure Telescope ]]
       -- See `:help telescope` and `:help telescope.setup()`
+
+      -- Include dotfiles and gitignored files, but skip large generated directories
+      local rg_args = { '--hidden', '--no-ignore' }
+      for _, dir in ipairs { '.git', 'node_modules', '.venv', '__pycache__' } do
+        vim.list_extend(rg_args, { '--glob', '!**/' .. dir .. '/**' })
+      end
+
       require('telescope').setup {
         -- You can put your default mappings / updates / etc. in here
         --  All the info you're looking for is in `:help telescope.setup()`
@@ -436,7 +443,11 @@ require('lazy').setup({
         --     i = { ['<c-enter>'] = 'to_fuzzy_refine' },
         --   },
         -- },
-        -- pickers = {}
+        pickers = {
+          find_files = { find_command = vim.list_extend({ 'rg', '--files', '--color', 'never' }, rg_args) },
+          live_grep = { additional_args = rg_args },
+          grep_string = { additional_args = rg_args },
+        },
         extensions = {
           ['ui-select'] = { require('telescope.themes').get_dropdown() },
         },
